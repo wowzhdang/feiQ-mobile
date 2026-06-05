@@ -12,6 +12,7 @@ app/build/
 
 # Local machine config
 local.properties
+signing.properties
 .env
 .env.*
 
@@ -24,6 +25,8 @@ captures/
 *.apk
 *.aab
 *.ap_
+*.jks
+*.keystore
 
 # Java / Kotlin / JVM output
 *.class

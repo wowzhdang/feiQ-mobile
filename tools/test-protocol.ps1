@@ -1,7 +1,34 @@
 $ErrorActionPreference = "Stop"
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
-$Javac = "C:\Program Files\Android\Android Studio\jbr\bin\javac.exe"
-$Java = "C:\Program Files\Android\Android Studio\jbr\bin\java.exe"
+
+function Resolve-JavaTool {
+  param(
+    [Parameter(Mandatory = $true)]
+    [string]$ToolName
+  )
+
+  if ($env:JAVA_HOME) {
+    $candidate = Join-Path $env:JAVA_HOME "bin\$ToolName"
+    if (Test-Path -LiteralPath $candidate) {
+      return $candidate
+    }
+  }
+
+  $androidStudioJbr = "C:\Program Files\Android\Android Studio\jbr\bin\$ToolName"
+  if (Test-Path -LiteralPath $androidStudioJbr) {
+    return $androidStudioJbr
+  }
+
+  $cmd = Get-Command $ToolName -ErrorAction SilentlyContinue
+  if ($cmd) {
+    return $cmd.Source
+  }
+
+  throw "$ToolName not found. Set JAVA_HOME to a JDK 17 installation or install Android Studio."
+}
+
+$Javac = Resolve-JavaTool -ToolName "javac.exe"
+$Java = Resolve-JavaTool -ToolName "java.exe"
 $OutDir = Join-Path $ProjectRoot "build\protocol-test"
 Remove-Item -LiteralPath $OutDir -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
