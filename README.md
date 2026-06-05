@@ -113,4 +113,4 @@ Contribution guidance is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-No open-source license has been chosen yet. Please add a license before publishing the repository publicly.
+This project is released under the [MIT License](LICENSE).
