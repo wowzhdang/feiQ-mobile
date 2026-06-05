@@ -2,7 +2,28 @@
 
 An Android client that joins an existing FeiQ / IPMsg LAN chat network.
 
-This project lets an Android phone behave like another FeiQ-compatible node on the same local network. The current app focuses on LAN discovery, text chat, and basic file transfer with desktop FeiQ clients.
+让 Android 手机像一台真正的飞秋客户端一样加入局域网。
+
+This project turns an Android phone into a FeiQ / IPMsg-compatible LAN node so it can discover desktop peers, exchange text messages, and transfer files on the same local network.
+
+[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Android-3DDC84.svg)](https://developer.android.com/)
+[![Protocol](https://img.shields.io/badge/protocol-FeiQ%20%2F%20IPMsg-blue.svg)](README.md)
+
+![Main UI](docs/screenshots/current-ui.png)
+
+## Why
+
+FeiQ and IPMsg still work well inside local networks, but they are mostly desktop-first. This repository explores a practical Android client that can join that same LAN messaging world without turning it into a cloud chat service or a browser bridge.
+
+## Highlights
+
+- Join an existing FeiQ / IPMsg LAN as a real Android client
+- Discover desktop peers on the local network
+- Exchange text messages with desktop FeiQ clients
+- Send and receive files
+- Use a mobile-first UI inspired by familiar chat apps
+- Keep the implementation simple: native Android app, Java, no heavy UI framework
 
 ## Status
 
@@ -26,10 +47,11 @@ This project lets an Android phone behave like another FeiQ-compatible node on t
 
 ## Screenshots
 
-- Main UI: [docs/screenshots/current-ui.png](docs/screenshots/current-ui.png)
-- Search: [docs/screenshots/search-real-current.png](docs/screenshots/search-real-current.png)
-- Chat layout: [docs/screenshots/app-chat-ui.png](docs/screenshots/app-chat-ui.png)
-- Insets fix: [docs/screenshots/insets-fixed-current.png](docs/screenshots/insets-fixed-current.png)
+![Search](docs/screenshots/search-real-current.png)
+
+![Chat Layout](docs/screenshots/app-chat-ui.png)
+
+![Insets Fix](docs/screenshots/insets-fixed-current.png)
 
 More screenshots are stored in [docs/screenshots](docs/screenshots).
 
@@ -97,6 +119,13 @@ tools/             PowerShell helper scripts
 - File transfer status can still be made more precise
 - Device online/offline status is still fairly simple
 - The app is focused on LAN communication and is not a cloud chat client
+
+## Roadmap
+
+- Persist chat history across app restarts
+- Improve file transfer success and failure feedback
+- Refine online/offline detection
+- Polish tabs, unread states, and transfer progress UI
 
 ## Development Notes
 
