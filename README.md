@@ -6,11 +6,24 @@ An Android client that joins an existing FeiQ / IPMsg LAN chat network.
 
 This project turns an Android phone into a FeiQ / IPMsg-compatible LAN node so it can discover desktop peers, exchange text messages, and transfer files on the same local network.
 
+> 基于飞Q生态与 IPMsg 协议做的 Android 兼容增强实现，向飞Q致敬。
+
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84.svg)](https://developer.android.com/)
 [![Protocol](https://img.shields.io/badge/protocol-FeiQ%20%2F%20IPMsg-blue.svg)](README.md)
 
 ![Main UI](docs/screenshots/current-ui.png)
+
+## 项目关系
+
+- 飞Q官网：<http://www.feiq18.com>
+- 本项目不是飞Q官方客户端，也不隶属于飞Q官方
+- 本项目面向 Android，目标是兼容 FeiQ / IPMsg 局域网通信，并在移动端交互上做增强
+- 它保留飞Q那种轻量、直接、局域网优先的体验，同时补上更适合手机的聊天与文件交互界面
+
+## Tribute
+
+This repository is built with respect for the original FeiQ workflow and the wider IPMsg ecosystem. It is not trying to replace FeiQ itself. Instead, it extends that LAN-first communication model onto Android and adapts it to a mobile form factor.
 
 ## Why
 
@@ -24,6 +37,12 @@ FeiQ and IPMsg still work well inside local networks, but they are mostly deskto
 - Send and receive files
 - Use a mobile-first UI inspired by familiar chat apps
 - Keep the implementation simple: native Android app, Java, no heavy UI framework
+
+## 中文简介
+
+这是一个面向 Android 的飞Q / IPMsg 兼容客户端项目。它参考飞Q的使用方式，遵循局域网通信思路，重点实现移动端设备发现、文字聊天和文件互传。
+
+如果你熟悉 Windows 上的飞Q，可以把它理解成一个“能加入现有飞Q局域网、但更适合手机使用”的增强版本。这个项目的出发点不是重做一个云 IM，而是把飞Q那种在办公室、宿舍、实验室等局域网环境里非常高效的协作体验延续到 Android 设备上。
 
 ## Status
 
