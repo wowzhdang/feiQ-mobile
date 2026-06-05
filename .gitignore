@@ -1,0 +1,39 @@
+# Gradle / Android build output
+.gradle/
+build/
+app/build/
+*/build/
+
+# Android Studio / IntelliJ local state
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Local machine config
+local.properties
+.env
+.env.*
+
+# Native / generated Android intermediates
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Packaged artifacts
+*.apk
+*.aab
+*.ap_
+
+# Java / Kotlin / JVM output
+*.class
+out/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+Thumbs.db
+.DS_Store

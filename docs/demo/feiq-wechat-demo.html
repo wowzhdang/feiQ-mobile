@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FeiQ 手机端 - 微信式界面 Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #d9dde2;
+      color: #171717;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    .phone {
+      width: min(100vw, 430px);
+      height: min(100vh, 920px);
+      background: #ededed;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .status {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 12px;
+      background: #f7f7f7;
+      color: #222;
+      flex: 0 0 auto;
+    }
+
+    .topbar {
+      height: 50px;
+      display: grid;
+      grid-template-columns: 46px 1fr 46px;
+      align-items: center;
+      padding: 0 4px;
+      background: #f7f7f7;
+      border-bottom: 1px solid #d9d9d9;
+      flex: 0 0 auto;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 650;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      height: 38px;
+      border: 0;
+      background: transparent;
+      font-size: 22px;
+      line-height: 1;
+      color: #242424;
+      cursor: pointer;
+    }
+
+    .screen {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: none;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-screen {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: none;
+      flex-direction: column;
+    }
+
+    .tab-screen.active {
+      display: flex;
+    }
+
+    .search {
+      padding: 9px 12px;
+      background: #ededed;
+      flex: 0 0 auto;
+    }
+
+    .search input {
+      width: 100%;
+      height: 34px;
+      border: 0;
+      border-radius: 6px;
+      background: #fff;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .chat-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      background: #fff;
+    }
+
+    .chat-row {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 10px;
+      min-height: 72px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid #eeeeee;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      background: #4f7f6b;
+      flex: 0 0 auto;
+    }
+
+    .avatar.gray {
+      background: #64748b;
+    }
+
+    .avatar.green {
+      background: #20b15a;
+    }
+
+    .row-main {
+      min-width: 0;
+    }
+
+    .row-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    .row-subtitle {
+      margin-top: 4px;
+      color: #777;
+      font-size: 13px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .row-side {
+      align-self: start;
+      padding-top: 4px;
+      display: grid;
+      justify-items: end;
+      gap: 8px;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .panel-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      background: #fff;
+    }
+
+    .panel-row {
+      min-height: 68px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #eeeeee;
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .mini-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      background: #eef2f7;
+      color: #3f566d;
+      font-weight: 700;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      line-height: 22px;
+    }
+
+    .panel-subtitle {
+      margin-top: 3px;
+      font-size: 12px;
+      color: #777;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .state {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #e9f8ef;
+      color: #148f45;
+    }
+
+    .state.gray {
+      background: #f1f1f1;
+      color: #777;
+    }
+
+    .badge {
+      min-width: 19px;
+      height: 19px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #e74d3c;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      line-height: 19px;
+    }
+
+    .chat-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      padding: 14px 12px 18px;
+      background: #ededed;
+    }
+
+    .day-tip {
+      width: fit-content;
+      max-width: 80%;
+      margin: 0 auto 14px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #d4d4d4;
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .msg {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .msg.me {
+      flex-direction: row-reverse;
+    }
+
+    .bubble {
+      max-width: 72%;
+      padding: 9px 11px;
+      border-radius: 5px;
+      background: #fff;
+      line-height: 1.45;
+      font-size: 15px;
+      word-break: break-word;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+    }
+
+    .me .bubble {
+      background: #95ec69;
+    }
+
+    .file-card {
+      width: min(260px, 72vw);
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+    }
+
+    .me .file-card {
+      background: #f7fff2;
+    }
+
+    .file-main {
+      display: grid;
+      grid-template-columns: 1fr 44px;
+      gap: 10px;
+      padding: 11px;
+      align-items: center;
+    }
+
+    .file-name {
+      font-size: 14px;
+      line-height: 20px;
+      word-break: break-all;
+    }
+
+    .file-meta {
+      margin-top: 3px;
+      color: #8a8a8a;
+      font-size: 12px;
+    }
+
+    .file-icon {
+      width: 40px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      background: #eaf2ff;
+      color: #3478d4;
+      font-weight: 700;
+    }
+
+    .file-status {
+      border-top: 1px solid #f0f0f0;
+      padding: 7px 11px;
+      color: #6b7280;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .composer {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: 38px 1fr 54px;
+      gap: 7px;
+      align-items: end;
+      padding: 8px 8px 10px;
+      background: #f7f7f7;
+      border-top: 1px solid #dcdcdc;
+    }
+
+    .composer button {
+      height: 36px;
+      border: 0;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .file-button {
+      background: transparent;
+      font-size: 24px !important;
+      color: #333;
+    }
+
+    .send-button {
+      background: #07c160;
+      color: #fff;
+      font-weight: 650;
+    }
+
+    .composer textarea {
+      min-height: 36px;
+      max-height: 86px;
+      resize: none;
+      border: 0;
+      border-radius: 5px;
+      padding: 8px 9px;
+      font-size: 15px;
+      line-height: 20px;
+      outline: none;
+      background: #fff;
+    }
+
+    .tabbar {
+      height: 58px;
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #f7f7f7;
+      border-top: 1px solid #d9d9d9;
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: #666;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 2px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tab-icon {
+      font-size: 20px;
+      line-height: 22px;
+    }
+
+    .tab.active {
+      color: #07c160;
+      font-weight: 650;
+    }
+
+    .debug-drawer {
+      position: absolute;
+      inset: auto 0 0 0;
+      display: none;
+      max-height: 50%;
+      flex-direction: column;
+      background: #15171a;
+      color: #d8dee9;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 -12px 28px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+
+    .debug-drawer.open {
+      display: flex;
+    }
+
+    .debug-head {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid #2b3037;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .debug-log {
+      margin: 0;
+      padding: 12px 14px 18px;
+      overflow: auto;
+      white-space: pre-wrap;
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      position: relative;
+      width: min(100vw, 430px);
+      height: min(100vh, 920px);
+    }
+
+    @media (max-width: 430px) {
+      body {
+        display: block;
+        background: #ededed;
+      }
+
+      .app-shell,
+      .phone {
+        width: 100vw;
+        height: 100vh;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="phone">
+      <div class="status">
+        <span>19:18</span>
+        <span>局域网在线 · 98%</span>
+      </div>
+
+      <header class="topbar">
+        <button id="backBtn" class="icon-btn" type="button" aria-label="返回">‹</button>
+        <div id="title" class="title">飞Q</div>
+        <button id="debugBtn" class="icon-btn" type="button" aria-label="调试">⋯</button>
+      </header>
+
+      <section id="listScreen" class="screen active">
+        <div id="messagesTab" class="tab-screen active">
+          <div class="search">
+            <input value="搜索设备 / 文件 / 消息" readonly>
+          </div>
+          <div id="chatList" class="chat-list"></div>
+        </div>
+
+        <div id="devicesTab" class="tab-screen">
+          <div class="search">
+            <input value="搜索局域网设备" readonly>
+          </div>
+          <div id="deviceList" class="panel-list"></div>
+        </div>
+
+        <div id="filesTab" class="tab-screen">
+          <div id="fileList" class="panel-list"></div>
+        </div>
+
+        <div id="logsTab" class="tab-screen">
+          <pre id="tabDebugLog" class="debug-log" style="flex:1;background:#15171a;margin:0;"></pre>
+        </div>
+
+        <nav id="tabbar" class="tabbar">
+          <button class="tab active" type="button" data-tab="messages">
+            <span class="tab-icon">💬</span><span>消息</span>
+          </button>
+          <button class="tab" type="button" data-tab="devices">
+            <span class="tab-icon">▣</span><span>设备</span>
+          </button>
+          <button class="tab" type="button" data-tab="files">
+            <span class="tab-icon">▤</span><span>文件</span>
+          </button>
+          <button class="tab" type="button" data-tab="logs">
+            <span class="tab-icon">⌁</span><span>日志</span>
+          </button>
+        </nav>
+      </section>
+
+      <section id="chatScreen" class="screen">
+        <div id="chatBody" class="chat-body"></div>
+        <div class="composer">
+          <button id="fileBtn" class="file-button" type="button" title="发送文件">＋</button>
+          <textarea id="messageInput" rows="1" placeholder="发消息"></textarea>
+          <button id="sendBtn" class="send-button" type="button">发送</button>
+        </div>
+      </section>
+    </main>
+
+    <aside id="debugDrawer" class="debug-drawer">
+      <div class="debug-head">
+        <span>后台调试日志</span>
+        <button id="closeDebugBtn" class="icon-btn" type="button" style="color:#d8dee9;">×</button>
+      </div>
+      <pre id="debugLog" class="debug-log"></pre>
+    </aside>
+  </div>
+
+  <script>
+    const peers = [
+      {
+        id: "lee",
+        name: "lige@LEELEE",
+        ip: "192.168.1.190",
+        avatar: "李",
+        color: "green",
+        unread: 2,
+        messages: [
+          { from: "them", type: "text", text: "测试一下，现在手机能收到吗？", time: "19:06" },
+          { from: "them", type: "file", name: "HJs7I46bIAAeeS2.jpg", size: "312 KB", status: "已保存到 Download/HJs7I46bIAAeeS2.jpg", time: "19:06" },
+          { from: "me", type: "text", text: "可以，文字和文件都到了。", time: "19:07" }
+        ]
+      },
+      {
+        id: "admin",
+        name: "Administrator@COMPUTER",
+        ip: "192.168.1.88",
+        avatar: "A",
+        color: "gray",
+        unread: 0,
+        messages: [
+          { from: "them", type: "text", text: "这台电脑也在线。", time: "18:58" }
+        ]
+      }
+    ];
+
+    const logs = [
+      "[19:06:02] UDP from 192.168.1.190:2425 len=113",
+      "[19:06:02] 收到 SENDMSG options=FILEATTACH",
+      "[19:06:02] 文件通知 HJs7I46bIAAeeS2.jpg size=312845",
+      "[19:06:02] File saved: /Android/data/com.local.feiqandroid/files/Download/HJs7I46bIAAeeS2.jpg",
+      "[19:09:37] 已隐藏飞Q文件元数据文本"
+    ];
+
+    let activePeer = peers[0];
+
+    const listScreen = document.getElementById("listScreen");
+    const chatScreen = document.getElementById("chatScreen");
+    const chatList = document.getElementById("chatList");
+    const deviceList = document.getElementById("deviceList");
+    const fileList = document.getElementById("fileList");
+    const chatBody = document.getElementById("chatBody");
+    const title = document.getElementById("title");
+    const backBtn = document.getElementById("backBtn");
+    const debugBtn = document.getElementById("debugBtn");
+    const debugDrawer = document.getElementById("debugDrawer");
+    const debugLog = document.getElementById("debugLog");
+    const tabDebugLog = document.getElementById("tabDebugLog");
+    const closeDebugBtn = document.getElementById("closeDebugBtn");
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const fileBtn = document.getElementById("fileBtn");
+
+    function latestMessage(peer) {
+      const last = peer.messages[peer.messages.length - 1];
+      if (!last) return "暂无消息";
+      if (last.type === "file") return "[文件] " + last.name;
+      return last.text;
+    }
+
+    function latestTime(peer) {
+      const last = peer.messages[peer.messages.length - 1];
+      return last ? last.time : "";
+    }
+
+    function renderList() {
+      chatList.innerHTML = peers.map(peer => `
+        <div class="chat-row" data-peer="${peer.id}">
+          <div class="avatar ${peer.color}">${peer.avatar}</div>
+          <div class="row-main">
+            <div class="row-title">${peer.name}</div>
+            <div class="row-subtitle">${peer.ip} · ${latestMessage(peer)}</div>
+          </div>
+          <div class="row-side">
+            <span>${latestTime(peer)}</span>
+            ${peer.unread ? `<span class="badge">${peer.unread}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+      chatList.querySelectorAll(".chat-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const peer = peers.find(item => item.id === row.dataset.peer);
+          openChat(peer);
+        });
+      });
+    }
+
+    function renderDevices() {
+      deviceList.innerHTML = peers.map(peer => `
+        <div class="panel-row">
+          <div class="mini-icon">${peer.avatar}</div>
+          <div>
+            <div class="panel-title">${peer.name}</div>
+            <div class="panel-subtitle">${peer.ip} · IPMsg/FeiQ · UDP/TCP 2425</div>
+          </div>
+          <span class="state">在线</span>
+        </div>
+      `).join("") + `
+        <div class="panel-row">
+          <div class="mini-icon">手</div>
+          <div>
+            <div class="panel-title">Android手机</div>
+            <div class="panel-subtitle">192.168.1.184 · 当前设备</div>
+          </div>
+          <span class="state gray">本机</span>
+        </div>
+      `;
+    }
+
+    function renderFiles() {
+      const rows = [
+        { icon: "JPG", title: "HJs7I46bIAAeeS2.jpg", sub: "来自 lige@LEELEE · 312 KB · 已保存" },
+        { icon: "PNG", title: "方案截图.png", sub: "发送给 Administrator@COMPUTER · 等待接收" },
+        { icon: "TXT", title: "会议记录.txt", sub: "来自 Android手机 · 4 KB · 示例记录" }
+      ];
+      fileList.innerHTML = rows.map(file => `
+        <div class="panel-row">
+          <div class="mini-icon">${file.icon}</div>
+          <div>
+            <div class="panel-title">${file.title}</div>
+            <div class="panel-subtitle">${file.sub}</div>
+          </div>
+          <span class="state gray">详情</span>
+        </div>
+      `).join("");
+    }
+
+    function renderChat() {
+      chatBody.innerHTML = `
+        <div class="day-tip">今天</div>
+        ${activePeer.messages.map(renderMessage).join("")}
+      `;
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function renderMessage(message) {
+      const avatar = `<div class="avatar ${message.from === "me" ? "green" : activePeer.color}">${message.from === "me" ? "我" : activePeer.avatar}</div>`;
+      if (message.type === "file") {
+        return `
+          <div class="msg ${message.from === "me" ? "me" : ""}">
+            ${avatar}
+            <div class="file-card">
+              <div class="file-main">
+                <div>
+                  <div class="file-name">${message.name}</div>
+                  <div class="file-meta">${message.size} · ${message.time}</div>
+                </div>
+                <div class="file-icon">FILE</div>
+              </div>
+              <div class="file-status">${message.status}</div>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="msg ${message.from === "me" ? "me" : ""}">
+          ${avatar}
+          <div class="bubble">${message.text}</div>
+        </div>
+      `;
+    }
+
+    function openChat(peer) {
+      activePeer = peer;
+      activePeer.unread = 0;
+      title.textContent = peer.name;
+      backBtn.style.visibility = "visible";
+      listScreen.classList.remove("active");
+      chatScreen.classList.add("active");
+      renderChat();
+      renderList();
+    }
+
+    function openList() {
+      title.textContent = currentTabTitle();
+      backBtn.style.visibility = "hidden";
+      chatScreen.classList.remove("active");
+      listScreen.classList.add("active");
+      renderList();
+      renderDevices();
+      renderFiles();
+      renderDebug();
+    }
+
+    function currentTabTitle() {
+      const active = document.querySelector(".tab.active")?.dataset.tab || "messages";
+      return ({ messages: "飞Q", devices: "设备", files: "文件", logs: "日志" })[active];
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-screen").forEach(screen => {
+        screen.classList.toggle("active", screen.id === tabName + "Tab");
+      });
+      title.textContent = currentTabTitle();
+      renderList();
+      renderDevices();
+      renderFiles();
+      renderDebug();
+    }
+
+    function timeNow() {
+      const date = new Date();
+      return String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
+    }
+
+    sendBtn.addEventListener("click", () => {
+      const text = messageInput.value.trim();
+      if (!text) return;
+      activePeer.messages.push({ from: "me", type: "text", text, time: timeNow() });
+      logs.push(`[${timeNow()}] Sent message to ${activePeer.ip}: ${text}`);
+      messageInput.value = "";
+      renderChat();
+      renderList();
+      renderDebug();
+    });
+
+    fileBtn.addEventListener("click", () => {
+      activePeer.messages.push({
+        from: "me",
+        type: "file",
+        name: "方案截图.png",
+        size: "428 KB",
+        status: "已发送，等待电脑接收",
+        time: timeNow()
+      });
+      logs.push(`[${timeNow()}] Sent file notice to ${activePeer.ip}: 方案截图.png`);
+      renderChat();
+      renderList();
+      renderDebug();
+    });
+
+    backBtn.addEventListener("click", openList);
+    debugBtn.addEventListener("click", () => debugDrawer.classList.add("open"));
+    closeDebugBtn.addEventListener("click", () => debugDrawer.classList.remove("open"));
+
+    function renderDebug() {
+      debugLog.textContent = logs.join("\n");
+      tabDebugLog.textContent = logs.join("\n");
+    }
+
+    renderList();
+    renderDevices();
+    renderFiles();
+    renderDebug();
+    openList();
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+    });
+  </script>
+</body>
+</html>
